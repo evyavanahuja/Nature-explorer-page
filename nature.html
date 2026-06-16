@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature Explorer</title>
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --secondary: #4a7c59;
+            --accent: #d0f4de;
+            --dark: #1f2421;
+            --light: #f4f9f4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://unsplash.com') center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        nav {
+            background-color: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-content h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary);
+        }
+
+        .tracker-box {
+            background-color: var(--accent);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .tracker-box input {
+            padding: 10px;
+            font-size: 1rem;
+            width: 250px;
+            border: 1px solid var(--secondary);
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .tracker-box button {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .tracker-box button:hover {
+            background-color: var(--dark);
+        }
+
+        .list-container {
+            margin-top: 20px;
+            text-align: left;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .list-item {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .delete-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .tracker-box input { width: 100%; margin-bottom: 10px; margin-right: 0; }
+            .tracker-box button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Nature Explorer</h1>
+        <p>Discover habitats, track your wildlife sightings, and connect with the great outdoors.</p>
+    </header>
+
+    <nav>
+        <a href="#habitats">Habitats</a>
+        <a href="#tracker">Sightings Tracker</a>
+    </nav>
+
+    <main>
+        <section id="habitats">
+            <h2 class="section-title">Explore Ecosystems</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://unsplash.com" alt="Forest path">
+                    <div class="card-content">
+                        <h3>Ancient Woodlands</h3>
+                        <p>Home to towering oaks, rich moss systems, and hidden woodland creatures. Perfect for birdwatching.</p>
+                        <a href="#" class="btn">Explore Guide</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://unsplash.com" alt="Coastal shore">
+                    <div class="card-content">
+                        <h3>Coastal Shallows</h3>
+                        <p>Discover tidal pools, rugged cliffs, and unique marine life thriving where the land meets the sea.</p>
+                        <a href="#" class="btn">Explore Guide</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://unsplash.com" alt="Mountain peaks">
+                    <div class="card-content">
+                        <h3>Alpine Peaks</h3>
+                        <p>Explore high-altitude ecosystems, alpine meadows, and the resilient wildlife adapted to extreme weather.</p>
+                        <a href="#" class="btn">Explore Guide</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tracker">
+            <h2 class="section-title">Your Wildlife Log</h2>
+            <div class="tracker-box">
+                <p style="margin-bottom: 15px; font-weight: bold;">Spotted something unique? Log your discovery below:</p>
+                <input type="text" id="sightingInput" placeholder="e.g., Red Fox, Blue Jay, Monarch Butterfly">
+                <button onclick="addSighting()">Log Sighting</button>
+                <div class="list-container" id="sightingList"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Nature Explorer. Built for outdoor enthusiasts.</p>
+    </footer>
+
+    <script>
+        function addSighting() {
+            const input = document.getElementById('sightingInput');
+            const list = document.getElementById('sightingList');
+            const text = input.value.trim();
+
+            if (text === '') {
+                alert('Please enter a valid sighting!');
+                return;
+            }
+
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            
+            const timestamp = new Date().toLocaleDateString();
+            
+            item.innerHTML = `
+                <span><strong>${text}</strong> <small style="color: #666;">(Logged: ${timestamp})</small></span>
+                <button class="delete-btn" onclick="this.parentElement.remove()">Remove</button>
+            `;
+            
+            list.appendChild(item);
+            input.value = '';
+        }
+
+        // Allow pressing Enter key to submit
+        document.getElementById('sightingInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addSighting();
+            }
+        });
+    </script>
+</body>
+</html>
